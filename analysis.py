@@ -15,7 +15,7 @@ def snapshots_to_frame(snapshots: list[ParkingSnapshot]) -> pd.DataFrame:
         for item in snapshots
     ]
     frame = pd.DataFrame.from_records(records).sort_values(["timestamp", "lot_id"])
-    return frame.assign(weekday=frame.timestamp.dt.dayofweek, hour=frame.timestamp.dt.hour)
+    return frame.assign(weekday=frame.timestamp.dt.day_of_week, hour=frame.timestamp.dt.hour)
 
 
 def latest_availability(frame: pd.DataFrame) -> pd.DataFrame:
