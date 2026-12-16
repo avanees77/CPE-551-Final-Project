@@ -97,7 +97,7 @@ Both CSVs are synthetic data for this reference implementation. No external data
 | --- | --- |
 | Correctness and requirements (50) | The notebook runs representative availability, pricing and forecast examples. Pytest validates the logic and edge cases. The two requirements tables map the code to Parts 1 and 2. |
 | Code quality (20) | The notebook coordinates separate model, I/O, analytics and plotting modules. Names, module headers and docstrings explain their roles. |
-| Documentation and presentation (20) | The setup commands, dataset provenance, expected outputs and rubric mapping are above. Team details and video are pending. |
+| Documentation and presentation (20) | The setup commands, dataset provenance, expected outputs and rubric mapping are above. Team details and the project video link are below. |
 
 ### Group members and contributions
 | Member | Stevens email | Stevens ID | Main contributions |
@@ -105,3 +105,8 @@ Both CSVs are synthetic data for this reference implementation. No external data
 | Areeba saleem syeda | Asyeda@stevens.edu | 20045278 | Initial Project implementation and data processing |
 | Ratan Rajeshbabu | rrajeshb@stevens.edu | 20041327 | Software Testing, debugging and Quality Assurance |
 | Affan Vanees | avanees@stevens.edu | 20020011 | Slides and GitHub Repo Creation |
+
+## Project Video
+
+YouTube (unlisted): https://youtu.be/soU1uAtJ9G0
+
