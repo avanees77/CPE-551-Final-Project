@@ -58,7 +58,7 @@ py -3.12 -m venv .venv
 
 ## Data source and assumptions
 
-Both CSVs are ** generated synthetic data ** for this reference implementation. No external dataset or personal data is used.
+Both CSVs are synthetic data for this reference implementation. No external dataset or personal data is used.
 
 - `lots.csv` contains `lot_id`, integer `capacity` and integer `rate_cents` per started hour. Fictional rates are $3.50 for CAMPUS and $4.50 for STATION.
 - `occupancy.csv` contains `lot_id`, local `timestamp` in `YYYY-MM-DD HH:MM` format and integer `occupied`. There is one observation per lot per hour from 07:00 to 20:00 between October 26 and December 6, 2026. The simulated local clock has no timezone conversions.
@@ -102,8 +102,8 @@ Both CSVs are ** generated synthetic data ** for this reference implementation. 
 ### Group members and contributions
 | Member | Stevens email | Stevens ID | Main contributions |
 | --- | --- | --- | --- |
-| Pending | Pending | Pending | Pending |
+| Areeba saleem syeda | Asyeda@stevens.edu | 20045278 | Initial Project implementation and data processing |
 | Ratan Rajeshbabu | rrajeshb@stevens.edu | 20041327 | Software Testing, debugging and Quality Assurance |
-| Pending | Pending | Pending | Pending |
+| Affan Vanees | avanees@stevens.edu | 20020011 | Slides and GitHub Repo Creation |
 
 
