@@ -105,11 +105,3 @@ Both CSVs are synthetic data for this reference implementation. No external data
 | Areeba saleem syeda | Asyeda@stevens.edu | 20045278 | Initial Project implementation and data processing |
 | Ratan Rajeshbabu | rrajeshb@stevens.edu | 20041327 | Software Testing, debugging and Quality Assurance |
 | Affan Vanees | avanees@stevens.edu | 20020011 | Slides and GitHub Repo Creation |
-
-### My Learnings — Areeba
-
-1. I learned how to use Python classes to represent parking lots and record how many spaces are occupied at a specific time.
-2. I learned how to use CSV files to store parking lot details, hourly occupancy counts, and vehicle entry and exit records.
-3. I learned how to turn a billing rule into Python logic. For example, a stay of 2 hours and 20 minutes is billed as 3 hours.
-4. I learned how hourly occupancy data can help identify busy periods and estimate how full a parking lot will be.
-5. I learned how to run a multi-file Python project in Google Colab and check that the notebook runs with the required project files and data.
