@@ -20,7 +20,7 @@ Drivers can check the last recorded free-space count and estimate the fee for a 
 
 ## Setup and run
 
-Use **Python 3.12**, the version used to develop and check this project. Install it with your operating system's installer if necessary. Download and extract the repository ZIP or clone the public repository. Open the folder in VS Code if editing the supporting Python modules. In a terminal, change to the directory containing `main.ipynb` and `requirements.txt`. Keep the `data` folder alongside the notebook.
+Use **Python 3.12**, the version used to develop and check this project. Python 3.13 and 3.14 also work: use that version number in the commands below instead, for example py -3.14 on Windows or python3.14 on Mac. Install it with your operating system's installer if necessary. Download and extract the repository ZIP or clone the public repository. Open the folder in VS Code if editing the supporting Python modules. In a terminal, change to the directory containing `main.ipynb` and `requirements.txt`. Keep the `data` folder alongside the notebook. 
 
 ### macOS Terminal
 
@@ -47,6 +47,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
+
+The `pytest` command should finish with `25 passed`.
 
 ### In JupyterLab
 
