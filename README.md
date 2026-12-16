@@ -100,11 +100,10 @@ Both CSVs are ** generated synthetic data ** for this reference implementation. 
 | Documentation and presentation (20) | The setup commands, dataset provenance, expected outputs and rubric mapping are above. Team details and video are pending. |
 
 ### Group members and contributions
-
-Fill in only verified details and actual contributions. The assignment requires equal participation and at least five meaningful repository commits per group member.
-
 | Member | Stevens email | Stevens ID | Main contributions |
 | --- | --- | --- | --- |
+
+| Pending | Pending | Pending | Pending |
 | Ratan Rajeshbabu | rrajeshb@stevens.edu | 20041327 | Software Testing, debugging and Quality Assurance |
 | Pending | Pending | Pending | Pending |
 
