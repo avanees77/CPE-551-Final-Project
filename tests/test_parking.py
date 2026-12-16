@@ -49,6 +49,7 @@ def test_missing_csv(tmp_path):
     ("A,2026-12-12 09:00,2\nA,2026-12-12 09:00,3\n", "duplicate snapshot"),
     ("B,2026-12-12 09:00,2\n", "unknown lot ID"),
     ("A,2026-12-12 09:30,2\n", "taken on the hour"),
+    ("A,12/12/2026 9:00,2\n", "does not match format"),
 ])
 def test_invalid_csv_records(tmp_path, timeline, message):
     """Reject invalid observation rows and describe their issue."""
@@ -113,3 +114,16 @@ def test_invalid_occupancy(occupied):
 
     with pytest.raises(ValueError):
         ParkingSnapshot(lot, time, occupied)
+
+
+@pytest.mark.parametrize(("lot_file", "message"), [
+    ("lot_id,capacity\nA,10\n", "missing columns"),
+    ("lot_id,capacity,rate_cents\n", "no data rows"),
+    ("lot_id,capacity,rate_cents\nA,10,350\nA,20,400\n", "duplicate lot ID"),
+])
+def test_invalid_lot_file(tmp_path, lot_file, message):
+    """Reject invalid observation rows and describe their issue."""
+    (tmp_path / "lots.csv").write_text(lot_file)
+    (tmp_path / "occupancy.csv").write_text("lot_id,timestamp,occupied\nA,2026-12-12 09:00,2\n")
+    with pytest.raises(ParkingDataError, match=message):
+        load_parking_data(tmp_path)
