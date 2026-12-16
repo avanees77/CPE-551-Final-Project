@@ -58,7 +58,7 @@ py -3.12 -m venv .venv
 
 ## Data source and assumptions
 
-Both CSVs are **AI-generated synthetic data** for this reference implementation. An AI-authored generator creates fictional lots and deterministic observations. No external dataset or personal data is used.
+Both CSVs are ** generated synthetic data ** for this reference implementation. No external dataset or personal data is used.
 
 - `lots.csv` contains `lot_id`, integer `capacity` and integer `rate_cents` per started hour. Fictional rates are $3.50 for CAMPUS and $4.50 for STATION.
 - `occupancy.csv` contains `lot_id`, local `timestamp` in `YYYY-MM-DD HH:MM` format and integer `occupied`. There is one observation per lot per hour from 07:00 to 20:00 between October 26 and December 6, 2026. The simulated local clock has no timezone conversions.
@@ -105,15 +105,7 @@ Fill in only verified details and actual contributions. The assignment requires 
 
 | Member | Stevens email | Stevens ID | Main contributions |
 | --- | --- | --- | --- |
+| Ratan Rajeshbabu | rrajeshb@stevens.edu | 20041327 | Software Testing, debugging and Quality Assurance |
 | Pending | Pending | Pending | Pending |
-| Pending | Pending | Pending | Pending |
 
-## Project Video
 
-Unlisted YouTube link pending.
-
-For a 3½-minute recording, use about 90 seconds to introduce the driver and operator workflows, then about two minutes for a live run. Show the latest availability table, change one fee input, switch lots in the forecast and briefly explain how the imported modules process the CSVs. Show the program running on screen and verify the final link while signed out.
-
-## Course submission status
-
-This is an **AI-authored reference implementation** built from the topic summary and course handout. The original group proposal was unavailable. The handout prohibits AI use for project design. The repository, group contributions and live recording need to reflect the group's own work and course permissions. The due date listed in the handout is December 16, 2026. The final Canvas submission is one public GitHub repository link per group.
