@@ -77,3 +77,39 @@ def test_profile_and_holdout():
     errors, covered, total = validate_forecast(snapshots_to_frame(snapshots))
     assert covered == total == 196
     assert 0 <= errors < 0.08
+
+@pytest.mark.parametrize("minutes, expected_fee", [
+    (120, 700),
+    (121, 1050),
+    (1440, 8400),
+    (1500, 8750)
+])
+def test_extended_parking_fee(minutes, expected_fee):
+    lot = ParkingLot("A", 10, 350)
+    start = datetime(2026, 12, 12, 9)
+    end = start + timedelta(minutes=minutes)
+
+    assert lot.fee_cents(start, end) == expected_fee
+
+@pytest.mark.parametrize("occupied, available, utilization", [
+    (0, 10, 0.0),
+    (5, 5, 0.5),
+    (9, 1, 0.9)
+])
+def test_parking_availability(occupied, available, utilization):
+    lot = ParkingLot("A", 10, 350)
+    time = datetime(2026, 12, 12, 9)
+    snapshot = ParkingSnapshot(lot, time, occupied)
+    frame = snapshots_to_frame([snapshot])
+    latest = latest_availability(frame).iloc[0]
+
+    assert latest.available == available
+    assert latest.utilization == pytest.approx(utilization)
+
+@pytest.mark.parametrize("occupied", [-1, 11])
+def test_invalid_occupancy(occupied):
+    lot = ParkingLot("A", 10, 350)
+    time = datetime(2026, 12, 12, 9)
+
+    with pytest.raises(ValueError):
+        ParkingSnapshot(lot, time, occupied)
