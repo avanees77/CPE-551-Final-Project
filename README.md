@@ -102,7 +102,6 @@ Both CSVs are ** generated synthetic data ** for this reference implementation. 
 ### Group members and contributions
 | Member | Stevens email | Stevens ID | Main contributions |
 | --- | --- | --- | --- |
-
 | Pending | Pending | Pending | Pending |
 | Ratan Rajeshbabu | rrajeshb@stevens.edu | 20041327 | Software Testing, debugging and Quality Assurance |
 | Pending | Pending | Pending | Pending |
