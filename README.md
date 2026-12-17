@@ -48,7 +48,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-The `pytest` command should finish with `25 passed`.
+The `pytest` command should finish with `28 passed`.
 
 ### In JupyterLab
 
