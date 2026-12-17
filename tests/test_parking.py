@@ -171,4 +171,23 @@ def test_forecast_by_lot_and_weekday():
     assert forecast_day(profile, "A", 0).predicted_utilization.iloc[0] == pytest.approx(0.2)
     assert forecast_day(profile, "B", 0).predicted_utilization.iloc[0] == pytest.approx(0.8)
     assert forecast_day(profile, "A", 1).predicted_utilization.iloc[0] == pytest.approx(0.6)
+
+def test_partial_forecast_coverage():
+    """Check forecast accuracy when some hours have no history."""
+    lot = ParkingLot("A", 10, 350)
+    start = datetime(2026, 11, 2, 9)
+
+    snapshots = [
+        ParkingSnapshot(lot, start, 2),
+        ParkingSnapshot(lot, start + timedelta(days=7), 5),
+        ParkingSnapshot(lot, start + timedelta(days=7, hours=1), 8)
+    ]
+
+    frame = snapshots_to_frame(snapshots)
+    error, covered, total = validate_forecast(frame)
+
+    assert covered == 1
+    assert total == 2
+    assert error == pytest.approx(0.3)
+
     
