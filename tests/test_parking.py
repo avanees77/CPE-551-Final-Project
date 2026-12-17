@@ -134,3 +134,21 @@ def test_lot_rules(lot_id, capacity, rate):
     """Refuse a lot with an empty ID, zero capacity or a negative rate."""
     with pytest.raises(ValueError, match="requires an ID"):
         ParkingLot(lot_id, capacity, rate)
+
+def test_multiple_lot_availability():
+    """Check the latest availability for two parking lots."""
+    campus = ParkingLot("CAMPUS", 120, 350)
+    station = ParkingLot("STATION", 80, 450)
+    time = datetime(2026, 12, 12, 9)
+
+    snapshots = [
+        ParkingSnapshot(campus, time, 60),
+        ParkingSnapshot(station, time, 30),
+        ParkingSnapshot(campus, time + timedelta(hours=1), 90)
+    ]
+
+    frame = snapshots_to_frame(snapshots)
+    latest = latest_availability(frame)
+
+    assert latest.lot_id.tolist() == ["CAMPUS", "STATION"]
+    assert latest.available.tolist() == [30, 50]
