@@ -152,3 +152,23 @@ def test_multiple_lot_availability():
 
     assert latest.lot_id.tolist() == ["CAMPUS", "STATION"]
     assert latest.available.tolist() == [30, 50]
+
+def test_forecast_by_lot_and_weekday():
+    """Check forecasts separately for each lot and weekday."""
+    lot_a = ParkingLot("A", 10, 350)
+    lot_b = ParkingLot("B", 10, 450)
+    monday = datetime(2026, 11, 2, 9)
+
+    snapshots = [
+        ParkingSnapshot(lot_a, monday, 2),
+        ParkingSnapshot(lot_b, monday, 8),
+        ParkingSnapshot(lot_a, monday + timedelta(days=1), 6)
+    ]
+
+    frame = snapshots_to_frame(snapshots)
+    profile = fit_hourly_profile(frame)
+
+    assert forecast_day(profile, "A", 0).predicted_utilization.iloc[0] == pytest.approx(0.2)
+    assert forecast_day(profile, "B", 0).predicted_utilization.iloc[0] == pytest.approx(0.8)
+    assert forecast_day(profile, "A", 1).predicted_utilization.iloc[0] == pytest.approx(0.6)
+    
