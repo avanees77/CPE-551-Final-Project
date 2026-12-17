@@ -122,7 +122,7 @@ def test_invalid_occupancy(occupied):
     ("lot_id,capacity,rate_cents\nA,10,350\nA,20,400\n", "duplicate lot ID"),
 ])
 def test_invalid_lot_file(tmp_path, lot_file, message):
-        """Reject lots.csv files with missing columns, no rows or a repeated lot ID."""
+    """Reject lots.csv files with missing columns, no rows or a repeated lot ID."""
     (tmp_path / "lots.csv").write_text(lot_file)
     (tmp_path / "occupancy.csv").write_text("lot_id,timestamp,occupied\nA,2026-12-12 09:00,2\n")
     with pytest.raises(ParkingDataError, match=message):
@@ -131,6 +131,6 @@ def test_invalid_lot_file(tmp_path, lot_file, message):
 
 @pytest.mark.parametrize(("lot_id", "capacity", "rate"), [("", 10, 350), ("A", 0, 350), ("A", 10, -1)])
 def test_lot_rules(lot_id, capacity, rate):
-        """Refuse a lot with an empty ID, zero capacity or a negative rate."""
+    """Refuse a lot with an empty ID, zero capacity or a negative rate."""
     with pytest.raises(ValueError, match="requires an ID"):
         ParkingLot(lot_id, capacity, rate)
