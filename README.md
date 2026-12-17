@@ -97,9 +97,9 @@ Both CSVs are synthetic data for this reference implementation. No external data
 
 | Rubric area | Evidence |
 | --- | --- |
-| Correctness and requirements (50) | The notebook runs representative availability, pricing and forecast examples. Pytest validates the logic and edge cases. The two requirements tables map the code to Parts 1 and 2. |
-| Code quality (20) | The notebook coordinates separate model, I/O, analytics and plotting modules. Names, module headers and docstrings explain their roles. |
-| Documentation and presentation (20) | The setup commands, dataset provenance, expected outputs and rubric mapping are above. Team details and the project video link are below. |
+| Correctness and requirements | The notebook runs representative availability, pricing and forecast examples. Pytest validates the logic and edge cases. The two requirements tables map the code to Parts 1 and 2. |
+| Code quality | The notebook coordinates separate model, I/O, analytics and plotting modules. Names, module headers and docstrings explain their roles. |
+| Documentation and presentation | The setup commands, dataset provenance, expected outputs and rubric mapping are above. Team details and the project video link are below. |
 
 ### Group members and contributions
 | Member | Stevens email | Stevens ID | Main contributions |
