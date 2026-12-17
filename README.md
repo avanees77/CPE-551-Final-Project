@@ -93,7 +93,7 @@ Both CSVs are synthetic data for this reference implementation. No external data
 | Generator expression | `generate_data` streams configuration tuples to the CSV writer. |
 | Set operations | `read_required_csv` uses set subtraction to report missing columns. |
 
-## Grading rubric and team fields
+## Rubric and team fields
 
 | Rubric area | Evidence |
 | --- | --- |
