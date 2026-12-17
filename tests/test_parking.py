@@ -190,4 +190,17 @@ def test_partial_forecast_coverage():
     assert total == 2
     assert error == pytest.approx(0.3)
 
-    
+def test_invalid_numeric_csv_value(tmp_path):
+    """Check whether invalid occupancy reports the correct row."""
+    (tmp_path / "lots.csv").write_text(
+        "lot_id,capacity,rate_cents\nA,10,350\n"
+    )
+
+    (tmp_path / "occupancy.csv").write_text(
+        "lot_id,timestamp,occupied\n"
+        "A,2026-12-12 09:00,2\n"
+        "A,2026-12-12 10:00,abc\n"
+    )
+
+    with pytest.raises(ParkingDataError, match=r"occupancy\.csv, row 3"):
+        load_parking_data(tmp_path)
